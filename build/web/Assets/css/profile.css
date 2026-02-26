@@ -1,0 +1,41 @@
+/* Card Profile đẹp hơn */
+.card-profile {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden; /* Để bo tròn góc cả hình nền */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1); /* Đổ bóng nhẹ */
+}
+
+/* Phần Header chứa Avatar */
+.profile-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Màu tím mộng mơ, có thể đổi */
+    padding: 3rem 1rem;
+    text-align: center;
+    color: white;
+}
+
+/* Ảnh đại diện */
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Tròn xoe */
+    object-fit: cover; /* Cắt ảnh không bị méo */
+    border: 5px solid rgba(255, 255, 255, 0.5); /* Viền mờ xung quanh */
+    margin-bottom: 1rem;
+    background-color: #fff; /* Nền trắng nếu ảnh lỗi */
+}
+
+/* Nhãn Role (Admin/User) */
+.badge-role {
+    background-color: rgba(255,255,255,0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(5px);
+}
+
+/* Label tiêu đề con (Email, Phone...) */
+.profile-label {
+    font-weight: 600;
+    color: #6c757d;
+}

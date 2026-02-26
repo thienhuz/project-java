@@ -1,0 +1,56 @@
+/* Sidebar cơ bản */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: all 0.3s ease; /* Hiệu ứng mượt mà */
+    background: linear-gradient(180deg, #212529 0%, #343a40 100%); /* Gradient cho đẹp hơn */
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+}
+
+/* Khi sidebar bị thu nhỏ */
+.sidebar.collapsed {
+    width: 80px; /* Thu nhỏ lại còn 80px */
+}
+
+/* Ẩn chữ và mũi tên khi thu nhỏ */
+.sidebar.collapsed .nav-link span,
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .dropdown-toggle strong {
+    display: none;
+    opacity: 0;
+}
+
+/* Căn giữa icon khi thu nhỏ */
+.sidebar.collapsed .nav-link {
+    text-align: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.sidebar.collapsed .d-flex.align-items-center {
+    justify-content: center;
+}
+
+/* Hiệu ứng Hover cho menu */
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px); /* Di chuyển nhẹ sang phải */
+    transition: 0.2s;
+}
+
+.sidebar.collapsed .nav-link:hover {
+    transform: none; /* Không di chuyển khi đang thu nhỏ */
+}
+
+/* Nút toggle */
+.toggle-btn {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}

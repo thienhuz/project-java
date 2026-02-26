@@ -1,0 +1,112 @@
+:root {
+    --primary-color: #667eea;
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --input-bg: #f8f9fa;
+    --input-focus-border: #667eea;
+}
+
+body {
+    background-color: #f0f2f5;
+}
+
+/* Card Styling */
+.card-edit {
+    border: none;
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    background: #fff;
+}
+
+.card-header-custom {
+    background: var(--primary-gradient);
+    padding: 2rem 1.5rem;
+    border-bottom: none;
+}
+
+/* Form Controls Customization */
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+/* Tạo kiểu Input liền khối với Icon */
+.input-group-custom {
+    border: 1px solid #e9ecef;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background-color: var(--input-bg);
+}
+
+.input-group-custom:focus-within {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    background-color: #fff;
+}
+
+.input-group-text-custom {
+    background-color: transparent;
+    border: none;
+    color: #6c757d;
+    padding-left: 1.25rem;
+    padding-right: 0.75rem;
+}
+
+.form-control-custom {
+    border: none;
+    background-color: transparent;
+    padding: 0.8rem 1rem 0.8rem 0;
+    font-size: 0.95rem;
+    color: #212529;
+}
+
+.form-control-custom:focus {
+    box-shadow: none; /* Tắt shadow mặc định của Bootstrap */
+    background-color: transparent;
+}
+
+/* Readonly Input Styling */
+.input-readonly {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+.input-readonly .input-group-text-custom,
+.input-readonly .form-control-custom {
+    color: #6c757d;
+}
+
+/* Address Section Box */
+.address-section {
+    background-color: #f8faff;
+    border: 1px dashed #cce5ff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+/* Buttons */
+.btn-save {
+    background: var(--primary-gradient);
+    border: none;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s;
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
+}
+
+.btn-cancel {
+    color: #6c757d;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+}
+.btn-cancel:hover {
+    color: #343a40;
+    background-color: #e9ecef;
+}

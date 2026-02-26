@@ -1,0 +1,79 @@
+/* CONTAINER JUMBOTRON */
+.jumbotron-container {
+    /* Đặt chiều cao mong muốn cho banner */
+    height: 450px; 
+    width: 100%;
+    /* Dùng ảnh Jumbotron bạn đã có */
+    background-image: url('images/jumbotron_bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Dùng Flexbox để căn giữa nội dung */
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: flex-start; /* Căn lề trái */
+    color: #ffffff; /* Màu chữ trắng */
+}
+
+/* KHỐI NỘI DUNG CHỮ */
+.jumbotron-content {
+    /* Điều chỉnh vị trí của chữ (ví dụ: cách lề trái 10%) */
+    margin-left: 10%; 
+    max-width: 600px;
+    /* Áp dụng lớp phủ mờ để chữ dễ đọc hơn */
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.3); /* Lớp phủ mờ 30% */
+    border-radius: 5px;
+}
+
+/* TIÊU ĐỀ CHÍNH */
+.jumbotron-title {
+    font-size: 3.5rem; /* Kích thước chữ lớn */
+    margin-bottom: 10px;
+    font-weight: 700;
+    /* Hiệu ứng đổ bóng nhẹ cho chữ */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); 
+}
+
+/* SLOGAN */
+.jumbotron-slogan {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: 300;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* NÚT KÊU GỌI HÀNH ĐỘNG (CTA) */
+.jumbotron-cta-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #00A9A5; /* Màu Xanh Ngọc (Màu chính của logo) */
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.jumbotron-cta-btn:hover {
+    background-color: #008f8b; /* Màu đậm hơn khi hover */
+}
+
+/* ĐIỀU CHỈNH RESPONSIVE (Cho thiết bị di động) */
+@media (max-width: 768px) {
+    .jumbotron-container {
+        height: 300px; /* Giảm chiều cao trên di động */
+        justify-content: center; /* Căn giữa nội dung */
+    }
+    .jumbotron-content {
+        margin-left: 0;
+        text-align: center;
+    }
+    .jumbotron-title {
+        font-size: 2.2rem;
+    }
+    .jumbotron-slogan {
+        font-size: 1.1rem;
+    }
+}
