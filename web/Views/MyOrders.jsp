@@ -7,115 +7,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đơn hàng của tôi</title>
+    <title>Đơn hàng của tôi | Thiết Bị Gia Dụng</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        body {
-            background-color: #f8f9fa;
-            font-family: 'Inter', sans-serif;
-            color: #495057;
+        :root {
+            --primary-color: #0f766e; /* Màu Teal sang trọng, sạch sẽ cho đồ gia dụng */
+            --primary-light: #ccfbf1;
+            --price-color: #e11d48;   /* Đỏ hồng nổi bật cho giá tiền */
+            --bg-body: #f3f4f6;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
         }
 
+        body {
+            background-color: var(--bg-body);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+        }
+
+        /* Header Section */
         .page-header {
-            background: #fff;
-            padding: 20px 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            margin-bottom: 30px;
+            background: #ffffff;
+            padding: 24px 0;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            margin-bottom: 32px;
         }
 
         .breadcrumb {
-            margin-bottom: 0;
-            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-size: 0.875rem;
         }
 
-        .main-card {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        .breadcrumb-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumb-item a:hover {
+            color: var(--primary-color);
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+        }
+
+        /* Order Cards Layout */
+        .order-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            margin-bottom: 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
             overflow: hidden;
-            background: #fff;
         }
 
-        .table thead th {
-            background-color: #f8f9fa;
-            color: #6c757d;
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .order-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fafafa;
+        }
+
+        .order-code {
+            font-weight: 700;
+            color: #111827;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .order-body {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .order-info-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon-wrapper {
+            width: 56px;
+            height: 56px;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .info-value {
             font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 0.5px;
-            padding: 15px 20px;
-            border-bottom: 1px solid #edf2f7;
+            color: var(--text-main);
+            font-size: 1rem;
         }
 
-        .table tbody td {
-            padding: 16px 20px;
-            vertical-align: middle;
-            border-bottom: 1px solid #edf2f7;
-            font-size: 0.95rem;
+        .price-text {
+            font-weight: 700;
+            color: var(--price-color);
+            font-size: 1.25rem;
         }
 
-        .table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .table tbody tr:hover {
-            background-color: #fcfcfc;
+        .order-footer {
+            padding: 16px 24px;
+            border-top: 1px dashed #e5e7eb;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            background-color: #ffffff;
         }
 
         /* Status Badges */
         .status-badge {
-            padding: 6px 12px;
-            border-radius: 50px;
-            font-size: 0.8rem;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 6px;
         }
 
-        .st-pending { background-color: #fff8c5; color: #b7791f; border: 1px solid #f6e05e; } /* Chờ xử lý: Vàng */
-        .st-shipping { background-color: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; } /* Đang giao: Xanh dương */
-        .st-done { background-color: #f0fff4; color: #2f855a; border: 1px solid #c6f6d5; }     /* Hoàn thành: Xanh lá */
-        .st-cancel { background-color: #fff5f5; color: #c53030; border: 1px solid #fed7d7; }    /* Hủy: Đỏ */
+        .st-pending { background-color: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+        .st-shipping { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .st-done { background-color: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+        .st-cancel { background-color: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
 
-        .order-code {
-            font-family: monospace;
-            font-weight: 700;
-            color: #4a5568;
-            font-size: 1rem;
-        }
-
-        .price-text {
-            font-weight: 700;
-            color: #2d3748;
-        }
-
-        .btn-action {
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            padding: 6px 12px;
+        /* Buttons */
+        .btn-custom {
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 8px 20px;
+            font-size: 0.9rem;
             transition: all 0.2s;
         }
-        
-        .btn-outline-secondary:hover {
-            background-color: #e2e8f0;
-            color: #2d3748;
-            border-color: #cbd5e0;
+
+        .btn-detail {
+            background-color: #ffffff;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-detail:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .btn-cancel {
+            background-color: #ffffff;
+            color: var(--text-muted);
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-cancel:hover {
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border-color: #fca5a5;
         }
 
         /* Empty State */
-        .empty-state {
+        .empty-state-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 80px 20px;
             text-align: center;
-            padding: 60px 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
         }
+
         .empty-icon {
-            font-size: 4rem;
+            font-size: 4.5rem;
             color: #cbd5e0;
             margin-bottom: 20px;
+        }
+
+        .btn-start-shopping {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 24px;
+        }
+
+        .btn-start-shopping:hover {
+            background-color: #0f766e;
+            opacity: 0.9;
+            color: white;
         }
     </style>
 </head>
@@ -126,123 +234,111 @@
         <div class="container">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="home" class="text-decoration-none text-muted">Trang chủ</a></li>
-                    <li class="breadcrumb-item active text-dark" aria-current="page">Đơn hàng của tôi</li>
+                    <li class="breadcrumb-item"><a href="home"><i class="fas fa-home me-1"></i>Trang chủ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Đơn hàng của tôi</li>
                 </ol>
             </nav>
-            <h3 class="mt-2 fw-bold text-dark">Lịch sử mua hàng</h3>
+            <h1 class="page-title">Lịch sử mua hàng</h1>
         </div>
     </div>
 
     <div class="container mb-5">
-        <div class="main-card">
-            <div class="table-responsive">
-                <table class="table mb-0">
-                    <thead>
-                        <tr>
-                            <th>Mã đơn hàng</th>
-                            <th>Ngày đặt hàng</th>
-                            <th>Tổng tiền</th>
-                            <th>Trạng thái</th>
-                            <th class="text-end">Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <c:forEach items="${myOrders}" var="o">
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center">
-                                        <div class="bg-light rounded p-2 me-2 text-center" style="width: 40px; height: 40px;">
-                                            <i class="fas fa-box text-secondary"></i>
-                                        </div>
-                                        <div>
-                                            <div class="order-code">#${o.code}</div>
-                                        </div>
-                                    </div>
-                                </td>
-                                
-                                <td>
-                                    <div class="text-muted">
-                                        <i class="far fa-calendar-alt me-1"></i>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <c:forEach items="${myOrders}" var="o">
+                    <div class="order-card">
+                        
+                        <div class="order-header">
+                            <div class="order-code">
+                                <i class="fas fa-receipt text-muted"></i>
+                                Mã đơn: #${o.code}
+                            </div>
+                            <div>
+                                <c:choose>
+                                    <c:when test="${o.status == 1}">
+                                        <span class="status-badge st-pending">
+                                            <i class="fas fa-spinner fa-spin-pulse"></i> Chờ xử lý
+                                        </span>
+                                    </c:when>
+                                    <c:when test="${o.status == 2}">
+                                        <span class="status-badge st-shipping">
+                                            <i class="fas fa-truck-fast"></i> Đang giao hàng
+                                        </span>
+                                    </c:when>
+                                    <c:when test="${o.status == 3}">
+                                        <span class="status-badge st-done">
+                                            <i class="fas fa-check-circle"></i> Đã hoàn thành
+                                        </span>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <span class="status-badge st-cancel">
+                                            <i class="fas fa-times-circle"></i> Đã hủy
+                                        </span>
+                                    </c:otherwise>
+                                </c:choose>
+                            </div>
+                        </div>
+
+                        <div class="order-body">
+                            <div class="order-info-group">
+                                <div class="icon-wrapper">
+                                    <i class="fas fa-box-open"></i>
+                                </div>
+                                <div>
+                                    <div class="info-label">Ngày đặt hàng</div>
+                                    <div class="info-value">
+                                        <i class="far fa-calendar-alt text-muted me-1"></i>
                                         <fmt:formatDate value="${o.orderDate}" pattern="dd/MM/yyyy"/>
+                                        <span class="text-muted fw-normal ms-1">
+                                            (<fmt:formatDate value="${o.orderDate}" pattern="HH:mm"/>)
+                                        </span>
                                     </div>
-                                    <div class="small text-muted">
-                                        <i class="far fa-clock me-1"></i>
-                                        <fmt:formatDate value="${o.orderDate}" pattern="HH:mm"/>
-                                    </div>
-                                </td>
+                                </div>
+                            </div>
 
-                                <td>
-                                    <span class="price-text text-primary">
-                                        <fmt:formatNumber value="${o.totalMoney}" type="number"/>₫
-                                    </span>
-                                </td>
+                            <div class="text-end">
+                                <div class="info-label">Tổng thanh toán</div>
+                                <div class="price-text">
+                                    <fmt:formatNumber value="${o.totalMoney}" type="number"/>₫
+                                </div>
+                            </div>
+                        </div>
 
-                                <td>
-                                    <c:choose>
-                                        <c:when test="${o.status == 1}">
-                                            <span class="status-badge st-pending">
-                                                <i class="fas fa-spinner fa-spin-pulse"></i> Chờ xử lý
-                                            </span>
-                                        </c:when>
-                                        <c:when test="${o.status == 2}">
-                                            <span class="status-badge st-shipping">
-                                                <i class="fas fa-truck-fast"></i> Đang giao
-                                            </span>
-                                        </c:when>
-                                        <c:when test="${o.status == 3}">
-                                            <span class="status-badge st-done">
-                                                <i class="fas fa-check-circle"></i> Hoàn thành
-                                            </span>
-                                        </c:when>
-                                        <c:otherwise>
-                                            <span class="status-badge st-cancel">
-                                                <i class="fas fa-times-circle"></i> Đã hủy
-                                            </span>
-                                        </c:otherwise>
-                                    </c:choose>
-                                </td>
+                        <div class="order-footer">
+                            <c:if test="${o.status == 1}">
+                                <a href="my-orders?action=cancel&id=${o.id}" 
+                                   class="btn btn-custom btn-cancel"
+                                   onclick="return confirm('Bạn có chắc chắn muốn hủy đơn hàng #${o.code} không? Hành động này không thể hoàn tác.');">
+                                    Hủy đơn hàng
+                                </a>
+                            </c:if>
+                            
+                            <a href="order-details?id=${o.id}" class="btn btn-custom btn-detail">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                    </c:forEach>
 
-                                <td class="text-end">
-                                    <a href="order-details?id=${o.id}" class="btn btn-action btn-outline-primary" title="Xem chi tiết">
-                                        Chi tiết
-                                    </a>
+                <c:if test="${empty myOrders}">
+                    <div class="empty-state-card">
+                        <i class="fas fa-shopping-bag empty-icon"></i>
+                        <h4 class="fw-bold text-dark mt-3">Bạn chưa có đơn hàng nào</h4>
+                        <p class="text-muted mt-2">Cùng khám phá hàng ngàn thiết bị gia dụng hiện đại đang chờ đón bạn.</p>
+                        <a href="home" class="btn btn-start-shopping shadow-sm">
+                            Bắt đầu mua sắm ngay
+                        </a>
+                    </div>
+                </c:if>
 
-                                    <c:if test="${o.status == 1}">
-                                        <a href="my-orders?action=cancel&id=${o.id}" 
-                                           class="btn btn-action btn-outline-danger ms-2"
-                                           onclick="return confirm('Bạn có chắc chắn muốn hủy đơn hàng #${o.code} không? Hành động này không thể hoàn tác.');"
-                                           title="Hủy đơn hàng">
-                                            Hủy đơn
-                                        </a>
-                                    </c:if>
-                                </td>
-                            </tr>
-                        </c:forEach>
+                <div class="text-center mt-5">
+                    <a href="home" class="text-decoration-none text-muted fw-medium">
+                        <i class="fas fa-arrow-left me-2"></i> Tiếp tục mua sắm
+                    </a>
+                </div>
 
-                        <c:if test="${empty myOrders}">
-                            <tr>
-                                <td colspan="5">
-                                    <div class="empty-state">
-                                        <i class="fas fa-shopping-basket empty-icon"></i>
-                                        <h4>Bạn chưa có đơn hàng nào</h4>
-                                        <p class="text-muted">Hãy khám phá các sản phẩm tuyệt vời của chúng tôi ngay hôm nay.</p>
-                                        <a href="home" class="btn btn-primary mt-3 px-4 py-2 rounded-pill">
-                                            Bắt đầu mua sắm
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                        </c:if>
-                    </tbody>
-                </table>
             </div>
-        </div>
-        
-        <div class="text-center mt-4">
-            <a href="home" class="text-decoration-none text-muted small">
-                <i class="fas fa-arrow-left me-1"></i> Quay lại trang chủ
-            </a>
         </div>
     </div>
 
